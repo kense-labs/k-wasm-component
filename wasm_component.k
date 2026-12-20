@@ -1,7 +1,7 @@
 namespace wasm_component;
 
 import std;
-import .internal.core;
+import .internal.wasm_component_core;
 
 struct LinkResult {
     ok:             bool = false,
@@ -18,7 +18,7 @@ fn component_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn link_component(exp_id: i64, exp_major: i64, exp_minor: i64, req_id: i64, req_major: i64, req_minor: i64) -> LinkResult {
-    if !core::iface_valid(exp_id, exp_major, exp_minor) || !core::iface_valid(req_id, req_major, req_minor) {
+    if !wasm_component_core::iface_valid(exp_id, exp_major, exp_minor) || !wasm_component_core::iface_valid(req_id, req_major, req_minor) {
         return LinkResult { ok: false, rc: 1, .. };
     }
     if exp_id != req_id {
