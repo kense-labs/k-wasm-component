@@ -1,6 +1,6 @@
 # k-wasm-component
 
-K1046 · 组件模型绑定 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1046 · 组件模型绑定 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WASM 组件模型接口链接器，按接口 ID 与 SemVer 主/次版本兼容性绑定导出与导入。
 
@@ -11,7 +11,7 @@ WASM 组件模型接口链接器，按接口 ID 与 SemVer 主/次版本兼容�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_component;`：
 
 ```sh
-k add kense-labs/k-wasm-component --version "^0.1.0"
+k add kense-labs/k-wasm-component --version "^0.1.1"
 k lock
 k audit
 ```
