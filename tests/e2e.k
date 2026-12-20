@@ -11,5 +11,7 @@ fn main() {
 
     let diff = wasm_component::link_component(10, 1, 2, 11, 1, 2);
     assert(!diff.ok && diff.rc == 2);
+    let e1 = wasm_component::link_component(0, 1, 0, 10, 1, 0);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
