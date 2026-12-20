@@ -1,0 +1,8 @@
+{
+  "scope": "WASM 组件模型接口链接器，按接口 ID 与 SemVer 主/次版本兼容性绑定导出与导入。",
+  "domain": "接口 ID、导出主次版本与需求主次版本共 48 组组件绑定验证。",
+  "mutant": [
+    "    if exp_major != req_major || exp_minor < req_minor {",
+    "    if exp_major != req_major {"
+  ]
+}
