@@ -10,14 +10,14 @@ struct LinkResult {
     resolved_minor: i64  = 0,
 }
 
-fn component_diagnostic(rc: i64) -> const u8[:] {
+inline fn component_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid component interface identifier or version"; }
     if rc == 2 { return "interface id mismatch"; }
     return "incompatible component interface SemVer version";
 }
 
-fn link_component(exp_id: i64, exp_major: i64, exp_minor: i64, req_id: i64, req_major: i64, req_minor: i64) -> LinkResult {
+inline fn link_component(exp_id: i64, exp_major: i64, exp_minor: i64, req_id: i64, req_major: i64, req_minor: i64) -> LinkResult {
     if !wasm_component_core::iface_valid(exp_id, exp_major, exp_minor) || !wasm_component_core::iface_valid(req_id, req_major, req_minor) {
         return LinkResult { ok: false, rc: 1, .. };
     }
